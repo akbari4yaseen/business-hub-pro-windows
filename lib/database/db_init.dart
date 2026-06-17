@@ -1,6 +1,10 @@
 import 'package:sqflite/sqflite.dart';
+import '../utils/password_helper.dart';
 
 class DbInit {
+  static const int _adminId = 1;
+  static const String _adminUsername = 'Admin';
+
   static Future<void> createTables(Database db) async {
     await db.execute('''
     CREATE TABLE IF NOT EXISTS user (
@@ -340,9 +344,16 @@ class DbInit {
   }
 
   static Future<void> seedDefaults(Database db) async {
+    final adminPassword = PasswordHelper.hash('8833560');
+
     await db.insert(
       'user',
-      {'id': 1, 'username': 'Admin', 'password': '8833560', 'is_logged_in': 0},
+      {
+        'id': _adminId,
+        'username': _adminUsername,
+        'password': adminPassword,
+        'is_logged_in': 0
+      },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
 
