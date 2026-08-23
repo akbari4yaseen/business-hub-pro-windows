@@ -34,10 +34,14 @@ class StockMovementTable extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     if (movements.isEmpty) {
-      return Center(
+      return SingleChildScrollView(
+        controller: scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.only(bottom: 80),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if (filters != null) filters!,
+            const SizedBox(height: 96),
             Icon(
               Icons.inventory,
               size: 64,

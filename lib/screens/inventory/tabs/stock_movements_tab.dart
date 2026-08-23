@@ -23,6 +23,8 @@ class _StockMovementsTabState extends State<StockMovementsTab> {
   final ScrollController _scrollController = ScrollController();
 
   String _searchQuery = '';
+  String? _selectedWarehouse;
+  String? _selectedCategory;
   MovementType? _selectedType;
   DateTime? _startDate;
   DateTime? _endDate;
@@ -86,18 +88,34 @@ class _StockMovementsTabState extends State<StockMovementsTab> {
 
   List<StockMovement> _filterMovements(InventoryProvider provider) {
     return provider.stockMovements.where((movement) {
-      final product = provider.products.firstWhere(
-        (p) => p.id == movement.productId,
-        orElse: () => throw Exception('Product not found'),
-      );
+      final productMatches =
+          provider.products.where((p) => p.id == movement.productId);
+      final product = productMatches.isEmpty ? null : productMatches.first;
+      final productName = movement.productName ?? product?.name ?? '';
+      final searchableText = [
+        productName,
+        movement.reference ?? '',
+        movement.notes ?? '',
+      ].join(' ').toLowerCase();
 
       final matchesSearch =
-          product.name.toLowerCase().contains(_searchQuery.toLowerCase());
+          searchableText.contains(_searchQuery.trim().toLowerCase());
       final matchesType =
           _selectedType == null || movement.type == _selectedType;
+      final matchesWarehouse = _selectedWarehouse == null ||
+          movement.sourceWarehouseName == _selectedWarehouse ||
+          movement.destinationWarehouseName == _selectedWarehouse;
+      final matchesCategory = _selectedCategory == null ||
+          (product != null &&
+              provider.getCategoryName(product.categoryId) ==
+                  _selectedCategory);
       final matchesDate = _isWithinDateRange(movement.date);
 
-      return matchesSearch && matchesType && matchesDate;
+      return matchesSearch &&
+          matchesType &&
+          matchesWarehouse &&
+          matchesCategory &&
+          matchesDate;
     }).toList();
   }
 
@@ -108,10 +126,14 @@ class _StockMovementsTabState extends State<StockMovementsTab> {
         children: [
           SearchFilterBar(
             onSearchChanged: (query) => setState(() => _searchQuery = query),
-            onWarehouseChanged: (w) => setState(() {}),
-            onCategoryChanged: (c) => setState(() {}),
+            onWarehouseChanged: (warehouse) =>
+                setState(() => _selectedWarehouse = warehouse),
+            onCategoryChanged: (category) =>
+                setState(() => _selectedCategory = category),
             warehouses: provider.warehouses.map((w) => w.name).toList(),
             categories: provider.categories.map((c) => c.name).toList(),
+            selectedWarehouse: _selectedWarehouse,
+            selectedCategory: _selectedCategory,
           ),
           const SizedBox(height: 8),
           _buildTypeFilter(loc),
@@ -208,9 +230,12 @@ class _StockMovementsTabState extends State<StockMovementsTab> {
   }
 
   bool _isWithinDateRange(DateTime date) {
-    if (_startDate == null || _endDate == null) return true;
-    return date.isAfter(_startDate!.subtract(const Duration(days: 1))) &&
-        date.isBefore(_endDate!.add(const Duration(days: 1)));
+    if (_startDate != null && date.isBefore(_startDate!)) return false;
+    if (_endDate != null &&
+        !date.isBefore(_endDate!.add(const Duration(days: 1)))) {
+      return false;
+    }
+    return true;
   }
 
   Future<void> _selectStartDate(BuildContext context) async {
