@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:BusinessHubPro/localization/app_localizations.dart';
 import 'package:badges/badges.dart' as badges;
-import '../themes/app_theme.dart';
-
 import '../providers/notification_provider.dart';
 import '../database/account_db.dart';
+import '../database/inventory_db.dart';
 import '../database/settings_db.dart';
 import '../widgets/backup_card.dart';
-import '../widgets/transaction/recent_transaction_list.dart';
 import '../widgets/account/account_type_chart.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -19,12 +17,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<List<Map<String, dynamic>>> _transactionsFuture;
+  late Future<_DashboardSummary> _dashboardSummaryFuture;
 
   @override
   void initState() {
     super.initState();
-    _transactionsFuture = AccountDBHelper().getRecentTransactions(10);
+    _dashboardSummaryFuture = _loadDashboardSummary();
 
     Future.microtask(() async {
       final notificationProvider =
@@ -39,6 +37,18 @@ class _HomeScreenState extends State<HomeScreen> {
             days: days,
           );
     });
+  }
+
+  Future<_DashboardSummary> _loadDashboardSummary() async {
+    final results = await Future.wait([
+      AccountDBHelper().getAccountCounts(),
+      InventoryDB().getLowStockProducts(),
+    ]);
+
+    return _DashboardSummary(
+      accountCounts: results[0] as Map<String, int>,
+      lowStockCount: (results[1] as List<Map<String, dynamic>>).length,
+    );
   }
 
   @override
@@ -97,32 +107,29 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildNotificationIcon(context),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Expanded(
-                  flex: 2,
-                  child: AccountTypeChart(),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1440),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _DashboardSummaryCard(summaryFuture: _dashboardSummaryFuture),
+                const SizedBox(height: 24),
+                const Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 3, child: AccountTypeChart()),
+                    SizedBox(width: 24),
+                    SizedBox(width: 440, child: BackupCard()),
+                  ],
                 ),
-                SizedBox(width: 16),
-                Expanded(
-                  flex: 1,
-                  child: BackupCard(),
-                ),
+                const SizedBox(height: 24),
+                ActionButtonsSection(actions: actions),
               ],
             ),
-            const SizedBox(height: 16),
-            ActionButtonsSection(actions: actions),
-            const SizedBox(height: 16),
-            RecentTransactionList(
-              transactionsFuture: _transactionsFuture,
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -141,6 +148,140 @@ class _HomeScreenState extends State<HomeScreen> {
           child: const Icon(Icons.notifications),
         ),
         onPressed: () => Navigator.pushNamed(context, '/notifications'),
+      ),
+    );
+  }
+}
+
+class _DashboardSummary {
+  const _DashboardSummary({
+    required this.accountCounts,
+    required this.lowStockCount,
+  });
+
+  final Map<String, int> accountCounts;
+  final int lowStockCount;
+}
+
+class _DashboardSummaryCard extends StatelessWidget {
+  const _DashboardSummaryCard({required this.summaryFuture});
+
+  final Future<_DashboardSummary> summaryFuture;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final loc = AppLocalizations.of(context)!;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: FutureBuilder<_DashboardSummary>(
+        future: summaryFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const SizedBox(
+              height: 112,
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final summary = snapshot.data;
+          if (summary == null || snapshot.hasError) {
+            return const SizedBox.shrink();
+          }
+
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _SummaryMetric(
+                    icon: Icons.account_balance_wallet_outlined,
+                    label: loc.accounts,
+                    value: summary.accountCounts['total_accounts'] ?? 0,
+                    color: theme.colorScheme.primary,
+                    onTap: () => Navigator.pushNamed(context, '/accounts'),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _SummaryMetric(
+                    icon: Icons.check_circle_outline,
+                    label: loc.activeAccounts,
+                    value: summary.accountCounts['activated_accounts'] ?? 0,
+                    color: Colors.green,
+                    onTap: () => Navigator.pushNamed(context, '/accounts'),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _SummaryMetric(
+                    icon: Icons.inventory_2_outlined,
+                    label: loc.lowStockAlerts,
+                    value: summary.lowStockCount,
+                    color: summary.lowStockCount > 0
+                        ? theme.colorScheme.error
+                        : Colors.green,
+                    onTap: () => Navigator.pushNamed(context, '/inventory'),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SummaryMetric extends StatelessWidget {
+  const _SummaryMetric({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final int value;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: color.withValues(alpha: 0.09),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      value.toString(),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: color,
+                              ),
+                    ),
+                    Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -166,35 +307,34 @@ class ActionButtonsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 92, // enough room for FAB + label
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        itemCount: actions.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 16),
-        itemBuilder: (context, index) {
-          final action = actions[index];
-          return _ActionButton(
-            id: index.toString(),
-            label: action.label,
-            icon: action.icon,
-            onPressed: action.onPressed,
-          );
-        },
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 4,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 16,
+        childAspectRatio: 3.2,
       ),
+      itemCount: actions.length,
+      itemBuilder: (context, index) {
+        final action = actions[index];
+        return _ActionButton(
+          label: action.label,
+          icon: action.icon,
+          onPressed: action.onPressed,
+        );
+      },
     );
   }
 }
 
 class _ActionButton extends StatelessWidget {
-  final String id;
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
 
   const _ActionButton({
-    required this.id,
     Key? key,
     required this.label,
     required this.icon,
@@ -203,26 +343,36 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        FloatingActionButton(
-          onPressed: onPressed,
-          backgroundColor: AppTheme.primaryColor,
-          child: Icon(icon, color: Colors.white),
-          heroTag: 'actionButton_$id',
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          width: 70,
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 14),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
+    final theme = Theme.of(context);
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              Icon(icon, color: theme.colorScheme.primary),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  label,
+                  style: theme.textTheme.titleMedium,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
