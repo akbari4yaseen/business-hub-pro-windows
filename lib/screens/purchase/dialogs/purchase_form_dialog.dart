@@ -371,7 +371,7 @@ class _PurchaseFormDialogState extends State<PurchaseFormDialog> {
         await provider.updatePurchase(purchase, _items);
       }
       if (mounted) {
-        Navigator.of(context).pop();
+        Navigator.of(context).pop(true);
       }
     } catch (e) {
       if (mounted) {

@@ -285,19 +285,27 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
     );
   }
 
-  void _showAddPurchaseDialog(BuildContext context) {
-    showDialog(
+  Future<void> _showAddPurchaseDialog(BuildContext context) async {
+    final saved = await showDialog<bool>(
       context: context,
       builder: (context) => const PurchaseFormDialog(),
     );
+
+    if (saved == true && mounted) {
+      await _controller.refresh();
+    }
   }
 
-  void _showEditPurchaseDialog(Map<String, dynamic> purchase) {
+  Future<void> _showEditPurchaseDialog(Map<String, dynamic> purchase) async {
     final purchaseObj = Purchase.fromMap(purchase);
-    showDialog(
+    final saved = await showDialog<bool>(
       context: context,
       builder: (context) => PurchaseFormDialog(purchase: purchaseObj),
     );
+
+    if (saved == true && mounted) {
+      await _controller.refresh();
+    }
   }
 
   void _showPurchaseDetails(Map<String, dynamic> purchase) {
