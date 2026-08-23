@@ -229,20 +229,11 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
   Widget _buildPurchaseList(PurchaseScreenController controller) {
     return RefreshIndicator(
       onRefresh: controller.refresh,
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding:
-            const EdgeInsets.only(bottom: 80), // Add bottom padding for FAB
-        child: Column(
-          children: [
-            PurchaseTable(
-              purchases: controller.purchases,
-              onEdit: _showEditPurchaseDialog,
-              onDelete: _deletePurchase,
-              onDetails: _showPurchaseDetails,
-            ),
-          ],
-        ),
+      child: PurchaseTable(
+        purchases: controller.purchases,
+        onEdit: _showEditPurchaseDialog,
+        onDelete: _deletePurchase,
+        onDetails: _showPurchaseDetails,
       ),
     );
   }

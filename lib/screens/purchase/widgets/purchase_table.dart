@@ -21,10 +21,7 @@ class PurchaseTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
 
-    return Container(
-      height:
-          MediaQuery.of(context).size.height - 200, // Provide explicit height
-      child: Column(
+    return Column(
         children: [
           // Fixed Header
           Container(
@@ -157,7 +154,6 @@ class PurchaseTable extends StatelessWidget {
             ),
           ),
         ],
-      ),
     );
   }
 
