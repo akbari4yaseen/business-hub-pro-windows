@@ -128,6 +128,8 @@ class _CurrentStockTabState extends State<CurrentStockTab> {
                 setState(() => _selectedCategory = category),
             warehouses: warehouses,
             categories: categories,
+            selectedWarehouse: _selectedWarehouse,
+            selectedCategory: _selectedCategory,
           ),
           if (_searchQuery.isNotEmpty ||
               _selectedWarehouse != null ||

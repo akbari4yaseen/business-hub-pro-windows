@@ -52,23 +52,28 @@ class _InventoryScreenState extends State<InventoryScreen>
         title: Text(local.inventoryManagement),
         bottom: TabBar(
           controller: _tabController,
-          isScrollable: true,
+          isScrollable: false,
           tabs: [
-            Tab(text: local.currentStock),
-            Tab(text: local.products),
-            Tab(text: local.warehouses),
-            Tab(text: local.stockMovements),
+            Tab(icon: const Icon(Icons.inventory_2_outlined), text: local.currentStock),
+            Tab(icon: const Icon(Icons.category_outlined), text: local.products),
+            Tab(icon: const Icon(Icons.warehouse_outlined), text: local.warehouses),
+            Tab(icon: const Icon(Icons.swap_horiz_outlined), text: local.stockMovements),
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: const [
-          CurrentStockTab(),
-          ProductsTab(),
-          WarehousesTab(),
-          StockMovementsTab(),
-        ],
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1440),
+          child: TabBarView(
+            controller: _tabController,
+            children: const [
+              CurrentStockTab(),
+              ProductsTab(),
+              WarehousesTab(),
+              StockMovementsTab(),
+            ],
+          ),
+        ),
       ),
     );
   }

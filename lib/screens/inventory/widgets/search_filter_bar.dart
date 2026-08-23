@@ -7,6 +7,8 @@ class SearchFilterBar extends StatelessWidget {
   final Function(String?) onCategoryChanged;
   final List<String> warehouses;
   final List<String> categories;
+  final String? selectedWarehouse;
+  final String? selectedCategory;
 
   const SearchFilterBar({
     Key? key,
@@ -15,6 +17,8 @@ class SearchFilterBar extends StatelessWidget {
     required this.onCategoryChanged,
     required this.warehouses,
     required this.categories,
+    this.selectedWarehouse,
+    this.selectedCategory,
   }) : super(key: key);
 
   @override
@@ -25,82 +29,81 @@ class SearchFilterBar extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
+        child: Row(
           children: [
-            TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: loc.searchProducts,
-                border: const OutlineInputBorder(),
-                isDense: true,
+            Expanded(
+              flex: 2,
+              child: TextField(
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: loc.searchProducts,
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                ),
+                onChanged: onSearchChanged,
               ),
-              onChanged: onSearchChanged,
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: DropdownButtonFormField<String>(
-                    isDense: true,
-                    decoration: InputDecoration(
-                      labelText: loc.warehouse,
-                      hintText: loc.allWarehouses,
-                      border: const OutlineInputBorder(),
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 14),
-                    ),
-                    value: null,
-                    items: [
-                      DropdownMenuItem<String>(
-                        value: null,
-                        child: Text(loc.allWarehouses),
-                      ),
-                      ...warehouses.map((warehouse) {
-                        return DropdownMenuItem<String>(
-                          value: warehouse,
-                          child: Text(
-                            warehouse,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        );
-                      }),
-                    ],
-                    onChanged: onWarehouseChanged,
-                  ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                isDense: true,
+                decoration: InputDecoration(
+                  labelText: loc.warehouse,
+                  hintText: loc.allWarehouses,
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 14),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: DropdownButtonFormField<String>(
-                    isDense: true,
-                    decoration: InputDecoration(
-                      labelText: loc.category,
-                      hintText: loc.allCategories,
-                      border: const OutlineInputBorder(),
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 14),
-                    ),
+                value: selectedWarehouse,
+                items: [
+                  DropdownMenuItem<String>(
                     value: null,
-                    items: [
-                      DropdownMenuItem<String>(
-                        value: null,
-                        child: Text(loc.allCategories),
-                      ),
-                      ...categories.map((category) {
-                        return DropdownMenuItem<String>(
-                          value: category,
-                          child: Text(
-                            category,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        );
-                      }),
-                    ],
-                    onChanged: onCategoryChanged,
+                    child: Text(loc.allWarehouses),
                   ),
+                  ...warehouses.map((warehouse) {
+                    return DropdownMenuItem<String>(
+                      value: warehouse,
+                      child: Text(
+                        warehouse,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    );
+                  }),
+                ],
+                onChanged: onWarehouseChanged,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                isDense: true,
+                decoration: InputDecoration(
+                  labelText: loc.category,
+                  hintText: loc.allCategories,
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 14),
                 ),
-              ],
+                value: selectedCategory,
+                items: [
+                  DropdownMenuItem<String>(
+                    value: null,
+                    child: Text(loc.allCategories),
+                  ),
+                  ...categories.map((category) {
+                    return DropdownMenuItem<String>(
+                      value: category,
+                      child: Text(
+                        category,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    );
+                  }),
+                ],
+                onChanged: onCategoryChanged,
+              ),
             ),
           ],
         ),

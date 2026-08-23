@@ -258,19 +258,90 @@ class _ProductsTabState extends State<ProductsTab> {
 
   Widget _buildProductsList(
       List<dynamic> products, InventoryProvider provider) {
-    return ListView.separated(
-      padding: const EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: 8,
-        bottom: 80,
-      ),
-      itemCount: products.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 8),
+    final groupedProducts = <String, List<dynamic>>{};
+    for (final product in products) {
+      final category = provider.getCategoryName(product.categoryId);
+      groupedProducts.putIfAbsent(category, () => []).add(product);
+    }
+
+    final categories = groupedProducts.keys.toList()..sort();
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+      itemCount: categories.length,
       itemBuilder: (context, index) {
-        final product = products[index];
-        return _buildProductCard(product, provider);
+        final category = categories[index];
+        final categoryProducts = groupedProducts[category]!;
+
+        return Padding(
+          padding: EdgeInsets.only(bottom: index == categories.length - 1 ? 0 : 28),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildCategoryHeader(category, categoryProducts.length),
+              const SizedBox(height: 12),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  childAspectRatio: 2.15,
+                ),
+                itemCount: categoryProducts.length,
+                itemBuilder: (context, productIndex) => _buildProductCard(
+                  categoryProducts[productIndex],
+                  provider,
+                ),
+              ),
+            ],
+          ),
+        );
       },
+    );
+  }
+
+  Widget _buildCategoryHeader(String category, int productCount) {
+    final theme = Theme.of(context);
+    final loc = AppLocalizations.of(context)!;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: theme.colorScheme.primary.withValues(alpha: 0.18),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.category_outlined, color: theme.colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              category,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              '$productCount ${loc.products}',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -285,7 +356,20 @@ class _ProductsTabState extends State<ProductsTab> {
             : const BorderSide(color: Colors.grey, width: 1),
       ),
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        leading: Container(
+          width: 42,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppTheme.primaryColor.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(
+            Icons.inventory_2_outlined,
+            color: product.isActive ? AppTheme.primaryColor : Colors.grey,
+          ),
+        ),
         title: Text(
           product.name,
           style: TextStyle(
@@ -296,21 +380,8 @@ class _ProductsTabState extends State<ProductsTab> {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                Chip(
-                  label: Text(provider.getCategoryName(product.categoryId)),
-                  backgroundColor: AppTheme.primaryColor.withValues(alpha: 0.1),
-                  labelStyle: const TextStyle(fontSize: 12),
-                  padding: EdgeInsets.zero,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                const SizedBox(width: 8),
-                Text(
-                    '${loc.unit}: ${provider.getUnitName(product.baseUnitId)}'),
-              ],
-            ),
+            const SizedBox(height: 6),
+            Text('${loc.unit}: ${provider.getUnitName(product.baseUnitId)}'),
             if (product.sku != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
