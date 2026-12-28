@@ -66,7 +66,6 @@ class _ProductFormDialogState extends State<ProductFormDialog> {
         categoryId: _selectedCategoryId,
         baseUnitId: _selectedBaseUnitId,
         minimumStock: double.parse(_minimumStockController.text),
-        reorderPoint: widget.product?.reorderPoint,
         hasExpiryDate: _hasExpiryDate,
         barcode:
             _barcodeController.text.isEmpty ? null : _barcodeController.text,

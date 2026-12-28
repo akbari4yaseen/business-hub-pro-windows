@@ -382,11 +382,6 @@ class _ProductsTabState extends State<ProductsTab> {
           children: [
             const SizedBox(height: 6),
             Text('${loc.unit}: ${provider.getUnitName(product.baseUnitId)}'),
-            if (product.sku != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text('${loc.sku}: ${product.sku}'),
-              ),
           ],
         ),
         trailing: Row(

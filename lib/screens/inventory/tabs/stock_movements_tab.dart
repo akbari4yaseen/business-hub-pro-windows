@@ -94,7 +94,6 @@ class _StockMovementsTabState extends State<StockMovementsTab> {
       final productName = movement.productName ?? product?.name ?? '';
       final searchableText = [
         productName,
-        movement.reference ?? '',
         movement.notes ?? '',
       ].join(' ').toLowerCase();
 

@@ -7,7 +7,6 @@ class StockMovement {
   final int? destinationWarehouseId;
   final double quantity;
   final MovementType type;
-  final String? reference;
   final String? notes;
   final DateTime? expiryDate;
   final DateTime date;
@@ -27,7 +26,6 @@ class StockMovement {
     this.destinationWarehouseId,
     required this.quantity,
     required this.type,
-    this.reference,
     this.notes,
     this.expiryDate,
     required this.date,
@@ -47,7 +45,6 @@ class StockMovement {
       'destination_warehouse_id': destinationWarehouseId,
       'quantity': quantity,
       'type': type.toString().split('.').last,
-      'reference': reference,
       'notes': notes,
       'expiry_date': expiryDate?.millisecondsSinceEpoch,
       'date': date.millisecondsSinceEpoch,
@@ -98,7 +95,6 @@ class StockMovement {
         (e) => e.toString().split('.').last == map['type'],
         orElse: () => MovementType.stockIn,
       ),
-      reference: map['reference'] as String?,
       notes: map['notes'] as String?,
       expiryDate: parseDate(map['expiry_date']),
       date: parseDate(map['date']) ?? DateTime.now(),

@@ -122,7 +122,6 @@ class CurrentStockTable extends StatelessWidget {
                   child: Row(
                     children: [
                       _buildHeaderCell(loc.product, Icons.inventory, 2),
-                      _buildHeaderCell(loc.sku, Icons.qr_code, 1),
                       _buildHeaderCell(loc.category, Icons.category, 1),
                       _buildHeaderCell(loc.currentStock, Icons.scale, 1),
                       _buildHeaderCell(loc.location, Icons.location_on, 1),
@@ -160,7 +159,6 @@ class CurrentStockTable extends StatelessWidget {
                       child: Row(
                         children: [
                           _buildProductCell(item),
-                          _buildSkuCell(item),
                           _buildCategoryCell(item),
                           _buildStockCell(item),
                           _buildLocationCell(item),
@@ -221,23 +219,6 @@ class CurrentStockTable extends StatelessWidget {
           style: const TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 13,
-          ),
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSkuCell(Map<String, dynamic> item) {
-    return Expanded(
-      flex: 1,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Text(
-          item['sku'] ?? '-',
-          style: const TextStyle(
-            fontSize: 12,
-            fontFamily: 'monospace',
           ),
           overflow: TextOverflow.ellipsis,
         ),
@@ -383,7 +364,6 @@ class CurrentStockTable extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildDetailRow(loc.sku, item['sku']),
                           _buildDetailRow(loc.category, item['category_name']),
                           _buildDetailRow(loc.unit, item['unit_name']),
                           _buildDetailRow(loc.currentStock,
@@ -391,9 +371,6 @@ class CurrentStockTable extends StatelessWidget {
                           if (item['minimum_stock'] != null)
                             _buildDetailRow(loc.minimumStock,
                                 '${numberFormatter.format(item['minimum_stock'])}'),
-                          if (item['maximum_stock'] != null)
-                            _buildDetailRow(loc.maximumStock,
-                                '${numberFormatter.format(item['maximum_stock'])}'),
                           _buildDetailRow(loc.location, item['warehouse_name']),
                           if (item['expiry_date'] != null &&
                               item['expiry_date'] > 0)

@@ -5,11 +5,8 @@ class Product {
   final int? categoryId;
   final int? baseUnitId;
   final double minimumStock;
-  final double? maximumStock;
-  final double? reorderPoint;
   final bool hasExpiryDate;
   final String? barcode;
-  final String? sku;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -21,11 +18,8 @@ class Product {
     this.categoryId,
     this.baseUnitId,
     this.minimumStock = 0,
-    this.maximumStock,
-    this.reorderPoint,
     this.hasExpiryDate = false,
     this.barcode,
-    this.sku,
     this.isActive = true,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -39,11 +33,8 @@ class Product {
       'category_id': categoryId,
       'base_unit_id': baseUnitId,
       'minimum_stock': minimumStock,
-      'maximum_stock': maximumStock,
-      'reorder_point': reorderPoint,
       'has_expiry_date': hasExpiryDate ? 1 : 0,
       'barcode': barcode,
-      'sku': sku,
       'is_active': isActive ? 1 : 0,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
@@ -65,11 +56,8 @@ class Product {
       categoryId: map['category_id'] as int?,
       baseUnitId: map['base_unit_id'] as int?,
       minimumStock: (map['minimum_stock'] as num?)?.toDouble() ?? 0,
-      maximumStock: (map['maximum_stock'] as num?)?.toDouble(),
-      reorderPoint: (map['reorder_point'] as num?)?.toDouble(),
       hasExpiryDate: (map['has_expiry_date'] as int?) == 1,
       barcode: map['barcode'] as String?,
-      sku: map['sku'] as String?,
       isActive: (map['is_active'] as int?) == 1,
       createdAt: DateTime.parse(map['created_at'] as String),
       updatedAt: DateTime.parse(map['updated_at'] as String),
@@ -83,11 +71,8 @@ class Product {
     int? categoryId,
     int? baseUnitId,
     double? minimumStock,
-    double? maximumStock,
-    double? reorderPoint,
     bool? hasExpiryDate,
     String? barcode,
-    String? sku,
     bool? isActive,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -99,11 +84,8 @@ class Product {
       categoryId: categoryId ?? this.categoryId,
       baseUnitId: baseUnitId ?? this.baseUnitId,
       minimumStock: minimumStock ?? this.minimumStock,
-      maximumStock: maximumStock ?? this.maximumStock,
-      reorderPoint: reorderPoint ?? this.reorderPoint,
       hasExpiryDate: hasExpiryDate ?? this.hasExpiryDate,
       barcode: barcode ?? this.barcode,
-      sku: sku ?? this.sku,
       isActive: isActive ?? this.isActive,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,

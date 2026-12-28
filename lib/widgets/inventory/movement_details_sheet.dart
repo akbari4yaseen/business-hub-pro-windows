@@ -68,8 +68,6 @@ class MovementDetailsSheet extends StatelessWidget {
                       '${numberFormatter.format(movement.quantity)} $unitName'),
                   _buildDetailRow(loc.source, sourceLocation),
                   _buildDetailRow(loc.destination, destinationLocation),
-                  if (movement.reference?.isNotEmpty ?? false)
-                    _buildDetailRow(loc.reference, movement.reference!),
                   if (movement.notes?.isNotEmpty ?? false)
                     _buildDetailRow(loc.notes, movement.notes!),
                   if (movement.expiryDate != null)

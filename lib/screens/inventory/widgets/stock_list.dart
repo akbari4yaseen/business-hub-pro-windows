@@ -130,16 +130,12 @@ class StockList extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildDetailRow(loc.sku, item['sku']),
                           _buildDetailRow(loc.category, item['category_name']),
                           _buildDetailRow(loc.unit, item['unit_name']),
                           _buildDetailRow(loc.currentStock,
                               numberFormatter.format(item['quantity'])),
                           _buildDetailRow(loc.minimumStock,
                               numberFormatter.format(item['minimum_stock'])),
-                          if (item['maximum_stock'] != null)
-                            _buildDetailRow(loc.maximumStock,
-                                numberFormatter.format(item['maximum_stock'])),
                           _buildDetailRow(loc.location, item['warehouse_name']),
                           if (item['expiry_date'] != null)
                             _buildDetailRow(

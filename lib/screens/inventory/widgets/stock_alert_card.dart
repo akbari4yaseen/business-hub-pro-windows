@@ -91,7 +91,6 @@ class StockAlertCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildDetailRow(context, loc.sku, item['sku']),
             _buildDetailRow(context, loc.category, item['category_name']),
             _buildDetailRow(
                 context, loc.currentStock, item['current_stock']?.toString()),

@@ -279,7 +279,6 @@ class InventoryDB {
           'destination_warehouse_id': movement.destinationWarehouseId,
           'quantity': movement.quantity,
           'type': dbType,
-          'reference': movement.reference,
           'notes': movement.notes,
           'date': dateMs,
           'expiry_date': expiryDateMs,
@@ -636,11 +635,8 @@ class InventoryDB {
               'product_name': product['name'],
               'product_description': product['description'],
               'minimum_stock': product['minimum_stock'],
-              'maximum_stock': product['maximum_stock'],
               'has_expiry_date': product['has_expiry_date'],
               'barcode': product['barcode'],
-              'sku': product['sku'],
-              'brand': product['brand'],
               'category_name': product['category_name'],
               'unit_id': product['base_unit_id'],
               'unit_name': product['unit_name'],
@@ -668,7 +664,6 @@ class InventoryDB {
           .map((row) => row.map((key, value) {
                 // Convert numeric values to the correct type
                 if (key == 'minimum_stock' ||
-                    key == 'maximum_stock' ||
                     key == 'total_in' ||
                     key == 'total_out' ||
                     key == 'current_quantity') {

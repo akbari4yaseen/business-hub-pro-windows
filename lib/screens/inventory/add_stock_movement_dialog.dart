@@ -25,7 +25,6 @@ class _AddStockMovementDialogState extends State<AddStockMovementDialog> {
   final _formKey = GlobalKey<FormState>();
   MovementType _selectedType = MovementType.stockIn;
   final _quantityController = TextEditingController();
-  final _referenceController = TextEditingController();
   final _notesController = TextEditingController();
   DateTime? _expiryDate;
   DateTime? _selectedDate;
@@ -43,7 +42,6 @@ class _AddStockMovementDialogState extends State<AddStockMovementDialog> {
   @override
   void dispose() {
     _quantityController.dispose();
-    _referenceController.dispose();
     _notesController.dispose();
     super.dispose();
   }
@@ -68,9 +66,6 @@ class _AddStockMovementDialogState extends State<AddStockMovementDialog> {
         type: _selectedType,
         sourceWarehouseId: _selectedSourceWarehouseId,
         destinationWarehouseId: _selectedDestinationWarehouseId,
-        reference: _referenceController.text.isEmpty
-            ? null
-            : _referenceController.text,
         notes: _notesController.text.isEmpty ? null : _notesController.text,
         expiryDate: _expiryDate,
         date: _selectedDate ?? DateTime.now(),
@@ -324,14 +319,6 @@ class _AddStockMovementDialogState extends State<AddStockMovementDialog> {
                             : loc.notSet,
                       ),
 
-                      const SizedBox(height: 16),
-                      TextFormField(
-                        controller: _referenceController,
-                        decoration: InputDecoration(
-                          labelText: loc.reference,
-                          border: const OutlineInputBorder(),
-                        ),
-                      ),
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _notesController,

@@ -225,7 +225,6 @@ class InventoryProvider with ChangeNotifier {
   Future<void> updateStock({
     required int productId,
     required double quantity,
-    required String reference,
   }) async {
     try {
       final movement = StockMovement(
@@ -233,7 +232,6 @@ class InventoryProvider with ChangeNotifier {
         productId: productId,
         quantity: quantity,
         type: quantity > 0 ? MovementType.stockIn : MovementType.stockOut,
-        reference: reference,
         date: DateTime.now(),
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
