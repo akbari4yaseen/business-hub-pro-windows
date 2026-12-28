@@ -95,6 +95,40 @@ class DbInit {
   ''');
 
     await db.execute('''
+    CREATE TABLE IF NOT EXISTS notes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+      title VARCHAR(256) NOT NULL,
+      details TEXT NOT NULL,
+      color VARCHAR(7) NOT NULL,
+
+      created_by VARCHAR(64) NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+      deleted_at DATETIME NULL DEFAULT NULL,
+      deleted_by VARCHAR(64) NULL
+  )
+  ''');
+
+    await db.execute('''
+  CREATE TABLE IF NOT EXISTS transaction_attachments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+      transaction_type TEXT NOT NULL,
+      transaction_id INTEGER NOT NULL,
+
+      file_name TEXT NOT NULL,
+      file_path TEXT NOT NULL,
+
+      file_type TEXT NOT NULL,
+      file_size INTEGER NOT NULL DEFAULT 0,
+
+      created_by TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )
+  ''');
+
+    await db.execute('''
     CREATE TABLE IF NOT EXISTS settings (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       key TEXT UNIQUE NOT NULL,
@@ -238,6 +272,8 @@ class DbInit {
       paid_amount REAL DEFAULT 0.0,
       due_date INTEGER,
       user_entered_total REAL,
+      discount_amount REAL NOT NULL DEFAULT 0,
+      existing_debt_amount REAL NOT NULL DEFAULT 0,
       is_pre_sale INTEGER DEFAULT 0,
       created_at INTEGER NOT NULL DEFAULT (strftime('%s','now') * 1000),
       updated_at INTEGER NOT NULL DEFAULT (strftime('%s','now') * 1000),
@@ -341,6 +377,9 @@ class DbInit {
         'CREATE INDEX IF NOT EXISTS idx_invoices_account ON invoices(account_id)');
     await db.execute(
         'CREATE INDEX IF NOT EXISTS idx_purchases_supplier ON purchases(supplier_id)');
+
+    await db.execute(
+        'CREATE INDEX IF NOT EXISTS idx_transaction_attachments ON transaction_attachments (transaction_type, transaction_id)');
   }
 
   static Future<void> seedDefaults(Database db) async {
