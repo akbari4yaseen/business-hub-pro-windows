@@ -3,6 +3,7 @@ import 'package:BusinessHubPro/localization/app_localizations.dart';
 import '../screens/settings/settings_screen.dart';
 import '../screens/help_screen.dart';
 import '../screens/about_screen.dart';
+import '../screens/notes/notes_screen.dart';
 import '../database/database_helper.dart';
 import '../database/user_dao.dart';
 
@@ -21,6 +22,11 @@ class DrawerMenu extends StatelessWidget {
     final iconColor = scheme.onSurfaceVariant;
 
     final menuItems = <_MenuItem>[
+      _MenuItem(
+        icon: Icons.note_alt_outlined,
+        title: loc.notes,
+        onTap: () => _goTo(context, const NotesScreen()),
+      ),
       _MenuItem(
         icon: Icons.settings_outlined,
         title: loc.settings,

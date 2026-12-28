@@ -30,6 +30,7 @@ import 'screens/settings/user_settings.dart';
 import 'screens/settings/company_info.dart';
 import 'screens/notifications_screen.dart';
 import 'screens/reminders/reminders_screen.dart';
+import 'screens/notes/notes_screen.dart';
 import 'screens/inventory_screen.dart';
 import 'screens/invoice/invoice_screen.dart';
 import 'screens/exchange/exchange_screen.dart';
@@ -133,6 +134,7 @@ class MyApp extends StatelessWidget {
         '/company_info': (_) => const CompanyInfoScreen(),
         '/notifications': (_) => NotificationsScreen(),
         '/reminders': (_) => RemindersScreen(),
+        '/notes': (_) => const NotesScreen(),
         '/inventory': (_) => const InventoryScreen(),
         '/reports': (_) => const ReportsScreen(),
         '/help': (_) => const HelpScreen(),
