@@ -1123,7 +1123,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareMessageHeader.
   ///
   /// In en, this message translates to:
-  /// **'📢 Dear *{name}*,\n\nHere is the detailed summary of your account balances across all available currencies. This report reflects the most recent transactions recorded in our system.\n\nPlease review the balances below carefully to stay updated and avoid any potential discrepancies.\n\n*Balances:*'**
+  /// **'📢 Dear *{name}*,\n\n*Your Current Account Balances:*'**
   String shareMessageHeader(Object name);
 
   /// No description provided for @shareMessageTimestamp.
@@ -4313,6 +4313,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payable'**
   String get payable;
+
+  /// No description provided for @receivableBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Receivable'**
+  String get receivableBalance;
+
+  /// No description provided for @payableBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Payable'**
+  String get payableBalance;
 
   /// No description provided for @totalSales.
   ///

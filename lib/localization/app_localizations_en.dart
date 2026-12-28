@@ -542,7 +542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shareMessageHeader(Object name) {
-    return '📢 Dear *$name*,\n\nHere is the detailed summary of your account balances across all available currencies. This report reflects the most recent transactions recorded in our system.\n\nPlease review the balances below carefully to stay updated and avoid any potential discrepancies.\n\n*Balances:*';
+    return '📢 Dear *$name*,\n\n*Your Current Account Balances:*';
   }
 
   @override
@@ -2260,6 +2260,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payable => 'Payable';
+
+  @override
+  String get receivableBalance => 'Receivable';
+
+  @override
+  String get payableBalance => 'Payable';
 
   @override
   String get totalSales => 'Total Sales';

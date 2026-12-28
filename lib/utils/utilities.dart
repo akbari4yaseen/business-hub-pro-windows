@@ -3,14 +3,10 @@ import 'package:flutter/material.dart';
 
 const Map<String, Map<String, String>> localizedCurrencyNames = {
   "AFN": {"en": "Afghani", "fa": "افغانی", "ps": "افغانۍ"},
-  "USD": {"en": "US Dollar", "fa": "دالر آمریکا", "ps": "د امریکې ډالر"},
+  "USD": {"en": "US Dollar", "fa": "دالر", "ps": "ډالر"},
   "EUR": {"en": "Euro", "fa": "یورو", "ps": "یورو"},
-  "PKR": {
-    "en": "Pakistani Rupee",
-    "fa": "روپیه پاکستان",
-    "ps": "پاکستانۍ روپۍ"
-  },
-  "IRR": {"en": "Iranian Toman", "fa": "تومان ایران", "ps": "ایران تومان"},
+  "PKR": {"en": "Pakistani Rupee", "fa": "کلدار", "ps": "کلدار"},
+  "IRR": {"en": "Iranian Toman", "fa": "تومان", "ps": "تومان"},
   "TRY": {"en": "Turkish Lira", "fa": "لیر ترکیه", "ps": "ترک لیره"},
   "SAR": {"en": "Saudi Riyal", "fa": "ریال سعودی", "ps": "سعودي ریال"},
   "INR": {"en": "Indian Rupee", "fa": "روپیه هند", "ps": "هندي روپۍ"},

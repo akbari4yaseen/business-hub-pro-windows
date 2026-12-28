@@ -542,7 +542,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String shareMessageHeader(Object name) {
-    return '📢 محترم *$name*\n\nدر ادامه، خلاصه‌ای کامل از بیلانس حساب شما در تمام ارزهای ثبت‌شده آمده است. این اطلاعات براساس آخرین معاملات ثبت‌شده در سیستم می‌باشد.\n\nلطفاً این بیلانس‌ها را با دقت بررسی نمایید تا از هرگونه مغایرت جلوگیری شود.\n\n*بیلانس:*';
+    return '📢 محترم *$name*\n\n*بیلانس فعلی حساب شما:*';
   }
 
   @override
@@ -2257,6 +2257,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get payable => 'پرداختنی‌ها';
+
+  @override
+  String get receivableBalance => 'طلب';
+
+  @override
+  String get payableBalance => 'باقی';
 
   @override
   String get totalSales => 'فروش کل';

@@ -543,7 +543,7 @@ class AppLocalizationsPs extends AppLocalizations {
 
   @override
   String shareMessageHeader(Object name) {
-    return '📢 ګرانه *$name*,\n\nدلته ستاسو د حسابونو بیلانسونو تفصیلي راپور دی چې په ټولو موجودو اسعاريو کې دی. دا راپور زموږ په سیستم کې وروستي ثبت شوي معاملې ښيي.\n\nمهرباني وکړئ لاندې بیلانسونه په دقت سره وګورئ تر څو له هر ډول ممکنه تېروتنو څخه مخنیوی وشي.\n\n*بیلانسونه:*';
+    return '📢 ګرانه *$name*,\n\n*ستاسو د حساب اوسني بیلانسونه:*';
   }
 
   @override
@@ -1044,7 +1044,7 @@ class AppLocalizationsPs extends AppLocalizations {
   String get currentStock => 'اوسنی موجودي';
 
   @override
-  String get products => 'توکي';
+  String get products => 'اجناس';
 
   @override
   String get warehouses => 'ګودامونه';
@@ -1311,7 +1311,7 @@ class AppLocalizationsPs extends AppLocalizations {
   String get noItemsFound => 'هیڅ توکي ونه موندل شول';
 
   @override
-  String get searchProducts => 'د توکو لټون...';
+  String get searchProducts => 'اجناس ولټوه...';
 
   @override
   String get warehouse => 'ګودام';
@@ -2257,6 +2257,12 @@ class AppLocalizationsPs extends AppLocalizations {
 
   @override
   String get payable => 'پورونه';
+
+  @override
+  String get receivableBalance => 'طلب';
+
+  @override
+  String get payableBalance => 'باقی';
 
   @override
   String get totalSales => 'ټول خرڅلاو';
