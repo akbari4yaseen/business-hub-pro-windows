@@ -240,6 +240,7 @@ class _BottomNavigationAppState extends State<BottomNavigationApp> {
       const InvoiceScreen(),
       const ReportsScreen(),
       const RemindersScreen(),
+      const NotesScreen(),
     ];
 
     return Scaffold(

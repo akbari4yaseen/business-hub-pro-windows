@@ -105,7 +105,8 @@ class _WindowsDrawerMenuState extends State<WindowsDrawerMenu> {
                 _buildNavItem(
                   icon: Icons.note_alt_outlined,
                   label: loc.notes,
-                  onTap: () => Navigator.pushNamed(context, '/notes'),
+                  isSelected: bottomNavProvider.currentIndex == 9,
+                  onTap: () => bottomNavProvider.updateIndex(9),
                   themeProvider: themeProvider,
                 ),
                 const Divider(height: 1),
